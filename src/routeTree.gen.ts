@@ -14,6 +14,12 @@ import { Route as ProcessRouteImport } from './routes/process'
 import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminTestimonialsRouteImport } from './routes/admin.testimonials'
+import { Route as AdminServicesRouteImport } from './routes/admin.services'
+import { Route as AdminPackagesRouteImport } from './routes/admin.packages'
+import { Route as AdminAdminsRouteImport } from './routes/admin.admins'
+import { Route as AdminLoginRouteRouteImport } from './routes/admin.login.route'
+import { Route as AdminDashboardRouteRouteImport } from './routes/admin.dashboard.route'
 
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
@@ -40,6 +46,36 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminTestimonialsRoute = AdminTestimonialsRouteImport.update({
+  id: '/admin/testimonials',
+  path: '/admin/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminServicesRoute = AdminServicesRouteImport.update({
+  id: '/admin/services',
+  path: '/admin/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPackagesRoute = AdminPackagesRouteImport.update({
+  id: '/admin/packages',
+  path: '/admin/packages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAdminsRoute = AdminAdminsRouteImport.update({
+  id: '/admin/admins',
+  path: '/admin/admins',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRouteRoute = AdminLoginRouteRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDashboardRouteRoute = AdminDashboardRouteRouteImport.update({
+  id: '/admin/dashboard',
+  path: '/admin/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +83,12 @@ export interface FileRoutesByFullPath {
   '/packages': typeof PackagesRoute
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
+  '/admin/dashboard': typeof AdminDashboardRouteRoute
+  '/admin/login': typeof AdminLoginRouteRoute
+  '/admin/admins': typeof AdminAdminsRoute
+  '/admin/packages': typeof AdminPackagesRoute
+  '/admin/services': typeof AdminServicesRoute
+  '/admin/testimonials': typeof AdminTestimonialsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +96,12 @@ export interface FileRoutesByTo {
   '/packages': typeof PackagesRoute
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
+  '/admin/dashboard': typeof AdminDashboardRouteRoute
+  '/admin/login': typeof AdminLoginRouteRoute
+  '/admin/admins': typeof AdminAdminsRoute
+  '/admin/packages': typeof AdminPackagesRoute
+  '/admin/services': typeof AdminServicesRoute
+  '/admin/testimonials': typeof AdminTestimonialsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +110,53 @@ export interface FileRoutesById {
   '/packages': typeof PackagesRoute
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
+  '/admin/dashboard': typeof AdminDashboardRouteRoute
+  '/admin/login': typeof AdminLoginRouteRoute
+  '/admin/admins': typeof AdminAdminsRoute
+  '/admin/packages': typeof AdminPackagesRoute
+  '/admin/services': typeof AdminServicesRoute
+  '/admin/testimonials': typeof AdminTestimonialsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact' | '/packages' | '/process' | '/services'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/packages'
+    | '/process'
+    | '/services'
+    | '/admin/dashboard'
+    | '/admin/login'
+    | '/admin/admins'
+    | '/admin/packages'
+    | '/admin/services'
+    | '/admin/testimonials'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/packages' | '/process' | '/services'
-  id: '__root__' | '/' | '/contact' | '/packages' | '/process' | '/services'
+  to:
+    | '/'
+    | '/contact'
+    | '/packages'
+    | '/process'
+    | '/services'
+    | '/admin/dashboard'
+    | '/admin/login'
+    | '/admin/admins'
+    | '/admin/packages'
+    | '/admin/services'
+    | '/admin/testimonials'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/packages'
+    | '/process'
+    | '/services'
+    | '/admin/dashboard'
+    | '/admin/login'
+    | '/admin/admins'
+    | '/admin/packages'
+    | '/admin/services'
+    | '/admin/testimonials'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +165,12 @@ export interface RootRouteChildren {
   PackagesRoute: typeof PackagesRoute
   ProcessRoute: typeof ProcessRoute
   ServicesRoute: typeof ServicesRoute
+  AdminDashboardRouteRoute: typeof AdminDashboardRouteRoute
+  AdminLoginRouteRoute: typeof AdminLoginRouteRoute
+  AdminAdminsRoute: typeof AdminAdminsRoute
+  AdminPackagesRoute: typeof AdminPackagesRoute
+  AdminServicesRoute: typeof AdminServicesRoute
+  AdminTestimonialsRoute: typeof AdminTestimonialsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +210,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/testimonials': {
+      id: '/admin/testimonials'
+      path: '/admin/testimonials'
+      fullPath: '/admin/testimonials'
+      preLoaderRoute: typeof AdminTestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/services': {
+      id: '/admin/services'
+      path: '/admin/services'
+      fullPath: '/admin/services'
+      preLoaderRoute: typeof AdminServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/packages': {
+      id: '/admin/packages'
+      path: '/admin/packages'
+      fullPath: '/admin/packages'
+      preLoaderRoute: typeof AdminPackagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/admins': {
+      id: '/admin/admins'
+      path: '/admin/admins'
+      fullPath: '/admin/admins'
+      preLoaderRoute: typeof AdminAdminsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/dashboard': {
+      id: '/admin/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminDashboardRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +261,12 @@ const rootRouteChildren: RootRouteChildren = {
   PackagesRoute: PackagesRoute,
   ProcessRoute: ProcessRoute,
   ServicesRoute: ServicesRoute,
+  AdminDashboardRouteRoute: AdminDashboardRouteRoute,
+  AdminLoginRouteRoute: AdminLoginRouteRoute,
+  AdminAdminsRoute: AdminAdminsRoute,
+  AdminPackagesRoute: AdminPackagesRoute,
+  AdminServicesRoute: AdminServicesRoute,
+  AdminTestimonialsRoute: AdminTestimonialsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -14,21 +14,70 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget));
-    const parsed = schema.safeParse(data);
-    if (!parsed.success) {
-      const errs: Record<string, string> = {};
-      for (const issue of parsed.error.issues) {
-        errs[issue.path.join(".")] = issue.message;
-      }
-      setErrors(errs);
-      return;
+const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const formData = new FormData(form);
+  const data = Object.fromEntries(formData.entries());
+
+  const parsed = schema.safeParse(data);
+
+  if (!parsed.success) {
+    const errs: Record<string, string> = {};
+
+    for (const issue of parsed.error.issues) {
+      errs[issue.path.join(".")] = issue.message;
     }
+
+    setErrors(errs);
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:5000/api/inquiries", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: parsed.data.name,
+        email: parsed.data.email,
+        business: parsed.data.business,
+        service: parsed.data.service,
+        message: parsed.data.message,
+      }),
+    });
+
+    const responseText = await response.text();
+    let result: unknown = null;
+
+    if (responseText) {
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        result = null;
+      }
+    }
+
+    if (!response.ok) {
+      const message =
+        result && typeof result === "object" && "message" in result && typeof (result as { message?: unknown }).message === "string"
+          ? (result as { message: string }).message
+          : `Request failed with status ${response.status}`;
+      throw new Error(message);
+    }
+
     setErrors({});
     setSubmitted(true);
-  };
+  } catch (error) {
+    console.error(error);
+    setErrors({
+      form: error instanceof Error ? error.message : "Something went wrong. Please try again.",
+    });
+  }
+};
 
   if (submitted) {
     return (
@@ -83,6 +132,13 @@ export function ContactForm() {
       <PillButton type="submit" className="w-full md:w-auto">
         Send inquiry
       </PillButton>
+
+      {errors.form && (
+  <p className="text-sm text-red-500">
+    {errors.form}
+  </p>
+)}
+
       <p className="text-xs text-[color:var(--ink-soft)]">
         You'll hear back from a real person — usually the one who'd run your account.
       </p>

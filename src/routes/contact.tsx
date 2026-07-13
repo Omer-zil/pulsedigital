@@ -69,7 +69,6 @@ function ContactPage() {
                 <a
                   href="mailto:hello@pulsedigital.co"
                   className="mt-1 block text-base sm:text-lg font-semibold text-[color:var(--ink)]">
-                >
                   hello@pulsedigital.co
                 </a>
               </div>
