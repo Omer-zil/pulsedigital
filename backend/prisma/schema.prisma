@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+
+model Inquiry {
+
+ id Int @id @default(autoincrement())
+
+ name String
+
+ email String
+
+ business String
+
+ service String
+
+ message String
+
+ status String @default("Pending")
+
+ createdAt DateTime @default(now())
+
+}
+
+model Package {
+
+  id Int @id @default(autoincrement())
+
+  name String
+
+  tagline String
+
+  bestFor String
+
+  features Json
+
+  highlight Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+}
+
+model Service {
+
+  id Int @id @default(autoincrement())
+
+  eyebrow String
+
+  title String
+
+  tagline String
+
+  description String
+
+  bullets Json
+
+  createdAt DateTime @default(now())
+
+}
+
+model Testimonial {
+
+  id Int @id @default(autoincrement())
+
+  quote String
+
+  author String
+
+  role String
+
+  createdAt DateTime @default(now())
+
+}
+
+model User {
+
+  id Int @id @default(autoincrement())
+
+  name String
+
+  email String @unique
+
+  password String
+
+  role String @default("ADMIN")
+
+  createdAt DateTime @default(now())
+
+}
