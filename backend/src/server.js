@@ -14,6 +14,10 @@ dotenv.config();
 
 const app = express();
 
+app.get("/test", (req,res)=>{
+    res.send("Backend is alive");
+});
+
 
 app.use(cors());
 app.use(express.json());
