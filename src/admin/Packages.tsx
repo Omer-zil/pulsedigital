@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "@/config";
 
 
 type Package = {
@@ -55,7 +56,7 @@ export default function Packages() {
     try {
 
       const res = await fetch(
-        "http://localhost:5000/api/packages",
+        `${API_URL}/api/packages`,
         {
           headers,
         }
@@ -108,9 +109,9 @@ export default function Packages() {
 
       const url = editingId
 
-        ? `http://localhost:5000/api/packages/${editingId}`
+        ? `${API_URL}/api/packages/${editingId}`
 
-        : "http://localhost:5000/api/packages";
+        : `${API_URL}/api/packages`;
 
 
 
@@ -221,7 +222,7 @@ export default function Packages() {
 
       await fetch(
 
-        `http://localhost:5000/api/packages/${id}`,
+        `${API_URL}/api/packages/${id}`,
 
         {
 

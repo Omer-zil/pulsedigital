@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-
+import { API_URL } from "@/config";
 
 type Testimonial = {
   id:number;
@@ -25,7 +25,7 @@ try{
 
 
 const res = await fetch(
-"http://localhost:5000/api/testimonials"
+  `${API_URL}/api/testimonials`
 );
 
 
@@ -69,7 +69,7 @@ approved:boolean
 
 await fetch(
 
-`http://localhost:5000/api/testimonials/${id}`,
+`${API_URL}/api/testimonials/${id}`,
 
 {
 
@@ -109,7 +109,7 @@ const deleteTestimonial = async(id:number)=>{
 
 await fetch(
 
-`http://localhost:5000/api/testimonials/${id}`,
+`${API_URL}/api/testimonials/${id}`,
 
 {
 

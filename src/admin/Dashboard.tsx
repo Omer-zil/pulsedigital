@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { API_URL } from "@/config";
 
 
 export default function Dashboard() {
@@ -49,7 +50,7 @@ export default function Dashboard() {
 
 
         fetch(
-          "http://localhost:5000/api/inquiries",
+          `${API_URL}/api/inquiries`,
           {
             headers,
           }
@@ -57,7 +58,7 @@ export default function Dashboard() {
 
 
         fetch(
-          "http://localhost:5000/api/packages",
+          `${API_URL}/api/packages`,
           {
             headers,
           }
@@ -65,7 +66,7 @@ export default function Dashboard() {
 
 
         fetch(
-          "http://localhost:5000/api/services",
+          `${API_URL}/api/services`,
           {
             headers,
           }
@@ -73,7 +74,7 @@ export default function Dashboard() {
 
 
         fetch(
-          "http://localhost:5000/api/admins",
+          `${API_URL}/api/admins`,
           {
             headers,
           }
@@ -203,7 +204,7 @@ export default function Dashboard() {
 
       await fetch(
 
-        `http://localhost:5000/api/inquiries/${id}`,
+        `${API_URL}/api/inquiries/${id}`,
 
         {
 
@@ -277,7 +278,7 @@ export default function Dashboard() {
 
       await fetch(
 
-        `http://localhost:5000/api/inquiries/${id}`,
+        `${API_URL}/api/inquiries/${id}`,
 
         {
 

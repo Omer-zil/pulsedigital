@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { SectionHeading } from "@/components/ui-brand/SectionHeading";
 import { Reveal } from "@/components/ui-brand/Reveal";
 import { PillLink } from "@/components/ui-brand/PillButton";
+import { API_URL } from "@/config";
 
 type Package = {
   id: number;
@@ -26,7 +27,7 @@ export function PackagesTable() {
       try {
 
         const response = await fetch(
-          "http://localhost:5000/api/packages"
+          `${API_URL}/api/packages`
         );
 
 

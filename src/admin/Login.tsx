@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { API_URL } from "@/config";
 
 
 export default function Login(){
@@ -12,7 +13,7 @@ e.preventDefault();
 
 
 const res = await fetch(
-"http://localhost:5000/api/auth/login",
+`${API_URL}/api/auth/login`,
 {
 method:"POST",
 

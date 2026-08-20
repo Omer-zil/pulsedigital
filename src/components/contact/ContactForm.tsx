@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { z } from "zod";
 import { PillButton } from "@/components/ui-brand/PillButton";
+import { API_URL } from "@/config";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Please enter your name").max(100),
@@ -35,7 +36,7 @@ const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
   }
 
   try {
-    const response = await fetch("http://localhost:5000/api/inquiries", {
+    const response = await fetch(`${API_URL}/api/inquiries`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

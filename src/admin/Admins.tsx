@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "@/config";
 
 
 type Admin = {
@@ -57,7 +58,7 @@ try{
 
 const res = await fetch(
 
-"http://localhost:5000/api/admins",
+`${API_URL}/api/admins`,
 
 {
 headers
@@ -121,7 +122,7 @@ try{
 
 await fetch(
 
-"http://localhost:5000/api/admins",
+`${API_URL}/api/admins`,
 
 {
 
@@ -181,7 +182,7 @@ try{
 
 await fetch(
 
-`http://localhost:5000/api/admins/${id}`,
+`${API_URL}/api/admins/${id}`,
 
 {
 
@@ -192,7 +193,6 @@ headers
 }
 
 );
-
 
 
 

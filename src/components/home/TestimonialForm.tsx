@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { API_URL } from "@/config";
 
 
 export default function TestimonialForm(){
@@ -31,7 +32,7 @@ try{
 
 const res = await fetch(
 
-"http://localhost:5000/api/testimonials",
+`${API_URL}/api/testimonials`,
 
 {
 

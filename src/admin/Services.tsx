@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "@/config";
 
 
 type Service = {
@@ -51,7 +52,7 @@ try{
 
 
 const res = await fetch(
-"http://localhost:5000/api/services"
+  `${API_URL}/api/services`
 );
 
 
@@ -93,9 +94,9 @@ e.preventDefault();
 
 const url = editingId
 
-? `http://localhost:5000/api/services/${editingId}`
+? `${API_URL}/api/services/${editingId}`
 
-: "http://localhost:5000/api/services";
+: `${API_URL}/api/services`;
 
 
 
@@ -196,7 +197,7 @@ const deleteService=async(id:number)=>{
 
 await fetch(
 
-`http://localhost:5000/api/services/${id}`,
+`${API_URL}/api/services/${id}`,
 
 {
 

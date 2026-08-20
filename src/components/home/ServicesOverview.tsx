@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui-brand/SectionHeading";
 import { Reveal } from "@/components/ui-brand/Reveal";
+import { API_URL } from "@/config";
 
 
 type Service = {
@@ -44,7 +45,7 @@ export function ServicesOverview() {
 
 
         const response = await fetch(
-          "http://localhost:5000/api/services"
+          `${API_URL}/api/services`
         );
 
 

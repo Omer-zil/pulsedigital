@@ -12,6 +12,7 @@ import { SectionHeading } from "@/components/ui-brand/SectionHeading";
 import { Reveal } from "@/components/ui-brand/Reveal";
 
 import TestimonialForm from "./TestimonialForm";
+import { API_URL } from "@/config";
 
 
 
@@ -51,7 +52,7 @@ try{
 
 
 const response = await fetch(
-"http://localhost:5000/api/testimonials"
+  `${API_URL}/api/testimonials`
 );
 
 
